@@ -4,6 +4,8 @@ SOURCES := ./srcs/checks/check_map_walls.c \
 	./srcs/checks/read.c \
 	./srcs/render/keyboard_inputs.c \
 	./srcs/render/graphics.c \
+	./srcs/render/hooks_render.c \
+	./srcs/render/hooks_events.c \
 	./srcs/render/draw.c \
 	./srcs/checks/check_minimap_lines.c \
 	./srcs/utils/utils0.c \

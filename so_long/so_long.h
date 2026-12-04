@@ -44,6 +44,15 @@
 #  define S 0x73
 #  define ESC 0xff1b
 # endif
+# ifdef __APPLE__
+#  define RENDER_LOOP_HOOK render_next_frame_mac
+#  define KEY_EVENT_HOOK key_hook
+#  define CLOSE_EVENT_HOOK close_clean
+# else
+#  define RENDER_LOOP_HOOK render_next_frame_linux
+#  define KEY_EVENT_HOOK key_hook_linux
+#  define CLOSE_EVENT_HOOK close_clean_linux
+# endif
 # define SAND 0xF5DCA0
 # define BLACK 0xFF000000
 # define RIGHT 0xff53
@@ -155,6 +164,8 @@ void				my_mlx_pixel_put(t_data *data, int x, int y, int color);
 int					render_next_frame(t_mem *mem);
 int					g_init(t_mem *mem);
 int					key_hook(int keycode, t_mem *mem);
+int					key_hook_mac(int keycode, t_mem *mem);
+int					key_hook_linux(int keycode, t_mem *mem);
 int					check_empty_line(char *line);
 char				*ft_strdup_2d(char *s1, t_mem *mem);
 int					initialize_2dmap(int fd, char **argv, t_mem *mem);
@@ -226,6 +237,10 @@ int					get_pixel(t_data *img, int x, int y);
 void				set_pixel(t_data *data, int x, int y, int color);
 void				init_exits_images(t_mem *mem);
 int					close_clean(t_mem *mem);
+int					close_clean_mac(t_mem *mem);
+int					close_clean_linux(t_mem *mem);
+int					render_next_frame_linux(t_mem *mem);
+void				render_next_frame_mac(void *param);
 void				locate_collectibles(t_mem *mem);
 t_collectible_elem	*get_collectible(t_mem *mem, int i, int j);
 void				is_touching_collectibles(t_mem *mem);

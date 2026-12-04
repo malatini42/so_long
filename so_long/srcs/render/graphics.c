@@ -77,8 +77,8 @@ int	g_init(t_mem *m)
 
 void	so_long_loop(t_mem *mem)
 {
-	mlx_loop_hook(mem->vars->mlx, render_next_frame, mem);
-	mlx_hook(mem->vars->win, 2, 1L << 0, key_hook, mem);
-	mlx_hook(mem->vars->win, 17, 0L, close_clean, mem);
+	mlx_loop_hook(mem->vars->mlx, RENDER_LOOP_HOOK, mem);
+	mlx_hook(mem->vars->win, 2, 1L << 0, KEY_EVENT_HOOK, mem);
+	mlx_hook(mem->vars->win, 17, 0L, CLOSE_EVENT_HOOK, mem);
 	mlx_loop(mem->vars->mlx);
 }
