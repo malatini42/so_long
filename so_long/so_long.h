@@ -44,15 +44,6 @@
 #  define S 0x73
 #  define ESC 0xff1b
 # endif
-# ifdef __APPLE__
-#  define RENDER_LOOP_HOOK render_next_frame_mac
-#  define KEY_EVENT_HOOK key_hook
-#  define CLOSE_EVENT_HOOK close_clean
-# else
-#  define RENDER_LOOP_HOOK render_next_frame_linux
-#  define KEY_EVENT_HOOK key_hook_linux
-#  define CLOSE_EVENT_HOOK close_clean_linux
-# endif
 # define SAND 0xF5DCA0
 # define BLACK 0xFF000000
 # define RIGHT 0xff53
@@ -228,6 +219,7 @@ void				init_exit_images(t_mem *mem);
 void				init_floor_images(t_mem *mem);
 void				init_bottom_images(t_mem *mem);
 void				so_long_loop(t_mem *mem);
+void				register_hooks(t_mem *mem);
 void				set_background(t_data *data, t_mem *mem);
 void				draw_elements(t_mem *mem);
 void				draw_player(t_mem *mem);
