@@ -22,7 +22,7 @@
 # include <fcntl.h>
 # include <math.h>
 
-# include "../mlx_mac/mlx.h"
+# include <mlx.h>
 
 # define ERROR -1
 # define DONE 0
@@ -31,17 +31,23 @@
 
 # define M 64
 
-# define A 0
-# define W 13
-# define D 2
-# define S 1
-
-# define ESC 65307
+# ifdef __APPLE__
+#  define A 0
+#  define W 13
+#  define D 2
+#  define S 1
+#  define ESC 53
+# else
+#  define A 0x61
+#  define W 0x77
+#  define D 0x64
+#  define S 0x73
+#  define ESC 0xff1b
+# endif
 # define SAND 0xF5DCA0
 # define BLACK 0xFF000000
-# define RIGHT 65361
-# define LEFR 65363
-# define ESC 65307
+# define RIGHT 0xff53
+# define LEFR 0xff51
 
 typedef struct s_data
 {
