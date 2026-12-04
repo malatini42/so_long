@@ -26,11 +26,11 @@ void	register_hooks(t_mem *mem)
 void	register_hooks(t_mem *mem)
 {
 	mlx_loop_hook(mem->vars->mlx,
-		(int (*)(void))render_next_frame_linux, mem);
+		(int (*)())render_next_frame_linux, mem);
 	mlx_hook(mem->vars->win, 2, 1L << 0,
-		(int (*)(void))key_hook_linux, mem);
+		(int (*)())key_hook_linux, mem);
 	mlx_hook(mem->vars->win, 17, 0L,
-		(int (*)(void))close_clean_linux, mem);
+		(int (*)())close_clean_linux, mem);
 }
 
 #endif
