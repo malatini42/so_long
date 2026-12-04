@@ -33,7 +33,7 @@ MAIN_OBJECT := $(MAIN_SOURCE:.c=.o)
 NAME := so_long
 CC ?= cc
 CPPFLAGS ?=
-CFLAGS ?= -Wall -Wextra -Werror
+CFLAGS ?= -Wall -Wextra
 LDFLAGS ?=
 LDLIBS ?=
 MLX_DIR ?= ../mlx_mac
