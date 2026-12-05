@@ -32,3 +32,7 @@ make -C so_long MLX_DIR=../minilibx-linux MLX_BUILD=no test
 The Makefile accepts `CC`, `CPPFLAGS`, `CFLAGS`, `LDFLAGS`, `LDLIBS`, `MLX_DIR`,
 `MLX_BUILD`, and `MLX_LIBS` overrides. The map test suite uses Python's standard
 library and does not open a graphical window.
+
+## Windows
+
+Use [WSL 2 with Ubuntu 24.04](WINDOWS.md) to build and run this POSIX project on Windows.
