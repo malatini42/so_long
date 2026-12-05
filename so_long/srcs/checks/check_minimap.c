@@ -24,11 +24,9 @@ int	check_so_long_extension(char *str, char *ext)
 	int		i;
 	int		j;
 
-	i = 0;
+	i = ft_strlen(str) - ft_strlen(ext);
 	j = 0;
-	while (str[i] && str[i] != '.')
-		i++;
-	if (!str[i])
+	if (i < 0)
 	{
 		ft_putstr_fd("Error.\nWrong extension or path specified.\n", 2);
 		exit (EXIT_FAILURE);

@@ -1,4 +1,6 @@
-*/*.o
-*/*so_long
-*/*.vscode
+*.o
+*.a
+so_long/so_long
+.DS_Store
+.vscode/
 Icon*

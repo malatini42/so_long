@@ -22,7 +22,7 @@
 # include <fcntl.h>
 # include <math.h>
 
-# include "../mlx_mac/mlx.h"
+# include <mlx.h>
 
 # define ERROR -1
 # define DONE 0
@@ -31,17 +31,23 @@
 
 # define M 64
 
-# define A 0
-# define W 13
-# define D 2
-# define S 1
-
-# define ESC 65307
+# ifdef __APPLE__
+#  define A 0
+#  define W 13
+#  define D 2
+#  define S 1
+#  define ESC 53
+# else
+#  define A 0x61
+#  define W 0x77
+#  define D 0x64
+#  define S 0x73
+#  define ESC 0xff1b
+# endif
 # define SAND 0xF5DCA0
 # define BLACK 0xFF000000
-# define RIGHT 65361
-# define LEFR 65363
-# define ESC 65307
+# define RIGHT 0xff53
+# define LEFR 0xff51
 
 typedef struct s_data
 {
@@ -149,6 +155,8 @@ void				my_mlx_pixel_put(t_data *data, int x, int y, int color);
 int					render_next_frame(t_mem *mem);
 int					g_init(t_mem *mem);
 int					key_hook(int keycode, t_mem *mem);
+int					key_hook_mac(int keycode, t_mem *mem);
+int					key_hook_linux(int keycode, t_mem *mem);
 int					check_empty_line(char *line);
 char				*ft_strdup_2d(char *s1, t_mem *mem);
 int					initialize_2dmap(int fd, char **argv, t_mem *mem);
@@ -211,6 +219,7 @@ void				init_exit_images(t_mem *mem);
 void				init_floor_images(t_mem *mem);
 void				init_bottom_images(t_mem *mem);
 void				so_long_loop(t_mem *mem);
+void				register_hooks(t_mem *mem);
 void				set_background(t_data *data, t_mem *mem);
 void				draw_elements(t_mem *mem);
 void				draw_player(t_mem *mem);
@@ -220,6 +229,10 @@ int					get_pixel(t_data *img, int x, int y);
 void				set_pixel(t_data *data, int x, int y, int color);
 void				init_exits_images(t_mem *mem);
 int					close_clean(t_mem *mem);
+int					close_clean_mac(t_mem *mem);
+int					close_clean_linux(t_mem *mem);
+int					render_next_frame_linux(t_mem *mem);
+void				render_next_frame_mac(void *param);
 void				locate_collectibles(t_mem *mem);
 t_collectible_elem	*get_collectible(t_mem *mem, int i, int j);
 void				is_touching_collectibles(t_mem *mem);
