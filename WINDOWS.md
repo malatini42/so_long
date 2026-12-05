@@ -24,7 +24,6 @@ sudo apt update && sudo apt install -y build-essential libx11-dev libxext-dev li
 ~~~
 
 ~~~sh
-cd ~/src
 git clone --depth 1 https://github.com/42Paris/minilibx-linux.git minilibx-linux
 make -C minilibx-linux
 ~~~
