@@ -41,4 +41,4 @@ make -C so_long MLX_DIR=../minilibx-linux MLX_BUILD=no test
 
 On Windows 11, WSLg provides the display integration for MiniLibX windows. Start the game from the Ubuntu terminal after installing the Windows 11 WSL updates. On Windows versions without WSLg, an X server and its display configuration are needed; that setup is not covered by this repository's automated checks.
 
-The Linux CI workflow uses the same POSIX build environment as WSL. It checks compilation and the automated tests available for this project; graphical interaction still needs a local display.
+The Windows-hosted WSL GitHub Actions job installs the same Ubuntu environment, then compiles the project and runs its automated checks. For graphical projects it validates the build and non-graphical tests; opening a game window still requires WSLg or another configured X server.
