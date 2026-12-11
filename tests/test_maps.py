@@ -49,10 +49,12 @@ class SoLongCliTests(unittest.TestCase):
         for arguments in ((), ("one.ber", "two.ber")):
             with self.subTest(arguments=arguments):
                 result = self.run_game(*arguments)
+                self.assertNotEqual(result.returncode, 0)
                 self.assertIn("Wrong number of arguments", result.stderr)
 
     def test_missing_map_file(self):
         result = self.run_game("/tmp/so_long-file-that-does-not-exist.ber")
+        self.assertNotEqual(result.returncode, 0)
         self.assertIn("Error.Bad file.", result.stderr)
 
     def test_map_validation_edges(self):
@@ -68,6 +70,7 @@ class SoLongCliTests(unittest.TestCase):
                 map_path.write_text(contents, encoding="ascii")
                 with self.subTest(case=label):
                     result = self.run_game(map_path)
+                    self.assertNotEqual(result.returncode, 0)
                     self.assertIn("Error.", result.stderr)
                     self.assertIn(expected, result.stderr)
 
