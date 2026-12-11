@@ -29,7 +29,7 @@ void	init_collectibles_images(t_mem *mem)
 	if (!(mem->c->img.img))
 	{
 		ft_putstr_fd("Error during image loading.\n", 2);
-		free_mem(mem);
+		free_mem_error(mem);
 	}
 }
 

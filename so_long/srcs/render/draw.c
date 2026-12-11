@@ -14,14 +14,20 @@
 
 int	get_pixel(t_data *img, int x, int y)
 {
-	return (*(int *)(img->addr + (y * img->line_length + (x * \
-						(img->bits_per_pixel / 8)))));
+	char	*pixel;
+
+	pixel = img->addr + y * img->line_length;
+	pixel += x * (img->bits_per_pixel / 8);
+	return (*(int *)pixel);
 }
 
 void	set_pixel(t_data *data, int x, int y, int color)
 {
-	*(unsigned int *)(data->addr + (y * data->line_length + x * \
-				(data->bits_per_pixel / 8))) = color;
+	char	*pixel;
+
+	pixel = data->addr + y * data->line_length;
+	pixel += x * (data->bits_per_pixel / 8);
+	*(unsigned int *)pixel = color;
 }
 
 void	my_mlx_pixel_put(t_data *data, int x, int y, int color)

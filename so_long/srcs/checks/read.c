@@ -18,7 +18,7 @@ char	*malloc_buffer(t_mem *mem)
 
 	buffer = (char *)malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!buffer)
-		free_mem(mem);
+		free_mem_error(mem);
 	return (buffer);
 }
 
@@ -67,7 +67,7 @@ void	first_read(t_mem *mem, char **argv, char **line)
 	if (fd < 0)
 	{
 		ft_putstr_fd("\033[0;31mError.Bad file.\033[0m\n", 2);
-		free_mem(mem);
+		free_mem_error(mem);
 	}
 	handle_args_error(fd, mem);
 	read_all_map_lines(fd, line, mem);

@@ -36,7 +36,7 @@ int	check_mini_map_chars(char *line, t_mem *mem)
 		if (valid_char_mini_map(line[i]) == ERROR)
 		{
 			ft_putstr_fd("Error.\nThere is an invalid char in minimap.\n", 2);
-			free_mem(mem);
+			free_mem_error(mem);
 		}
 		i++;
 	}

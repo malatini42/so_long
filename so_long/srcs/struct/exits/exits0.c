@@ -30,7 +30,7 @@ void	no_exit_found(t_mem *mem, int found)
 	if (found == 0)
 	{
 		ft_putstr_fd("Error.\nThere is no exit !\n", 2);
-		free_mem(mem);
+		free_mem_error(mem);
 	}
 }
 
@@ -41,7 +41,7 @@ void	push_end_e_list(t_mem *mem, int x, int y)
 
 	elem = (t_exit_elem *)malloc(sizeof(t_exit_elem));
 	if (!elem)
-		free_mem(mem);
+		free_mem_error(mem);
 	elem->pos_x = x;
 	elem->pos_y = y;
 	elem->is_touched = false;

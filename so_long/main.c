@@ -12,30 +12,34 @@
 
 #include "./so_long.h"
 
-int	main(int argc, char **argv)
+static void	run_game(char **argv)
 {
 	t_mem	*mem;
 	char	*line;
 
-	if (argc == 2)
+	mem = initialize_mem();
+	first_read(mem, argv, &line);
+	mem->map2d = (char **)malloc(sizeof(char *) * (mem->map->lines + 1));
+	if (!mem->map2d)
+		free_mem_error(mem);
+	ft_bzero(mem->map2d, sizeof(char *) * (mem->map->lines + 1));
+	second_read(&line, argv, mem);
+	mem->map->correct_lines = count_correct_lines(mem);
+	check_elements(mem);
+	check_map_walls(mem->map2d, mem);
+	main_errors(mem);
+	g_init(mem);
+	free_mem(mem);
+}
+
+int	main(int argc, char **argv)
+{
+	if (argc != 2)
 	{
-		check_so_long_extension(argv[1], ".ber");
-		mem = initialize_mem();
-		first_read(mem, argv, &line);
-		mem->map2d = (char **)malloc(sizeof(char *) * (mem->map->lines + 1));
-		if (!mem->map2d)
-			free_mem(mem);
-		ft_bzero(mem->map2d, sizeof(char *) * (mem->map->lines + 1));
-		second_read(&line, argv, mem);
-		mem->map->correct_lines = count_correct_lines(mem);
-		check_elements(mem);
-		check_map_walls(mem->map2d, mem);
-		main_errors(mem);
-		g_init(mem);
-		if (mem)
-			free_mem(mem);
-	}
-	else
 		ft_putstr_fd("Error.\nWrong number of arguments.\n", 2);
-	return (0);
+		return (EXIT_FAILURE);
+	}
+	check_so_long_extension(argv[1], ".ber");
+	run_game(argv);
+	return (EXIT_SUCCESS);
 }

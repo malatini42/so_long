@@ -24,11 +24,9 @@ int	check_so_long_extension(char *str, char *ext)
 	int		i;
 	int		j;
 
-	i = 0;
+	i = ft_strlen(str) - ft_strlen(ext);
 	j = 0;
-	while (str[i] && str[i] != '.')
-		i++;
-	if (!str[i])
+	if (i < 0)
 	{
 		ft_putstr_fd("Error.\nWrong extension or path specified.\n", 2);
 		exit (EXIT_FAILURE);
@@ -79,7 +77,7 @@ int	mini_map_all_chars(int fd, char *buffer, t_mem *mem)
 		{
 			free(buffer);
 			ft_putstr_fd("Error.\nIncorrect map !\n", 2);
-			free_mem(mem);
+			free_mem_error(mem);
 		}
 		else if (ret == 0)
 			return (SUCCESS);

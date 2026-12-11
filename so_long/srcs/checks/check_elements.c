@@ -17,12 +17,12 @@ void	check_elements_error(t_mem *mem)
 	if (mem->c->is_empty == true)
 	{
 		ft_putstr_fd("Error.\nMissing at least one collectible !\n", 2);
-		free_mem(mem);
+		free_mem_error(mem);
 	}
 	if (mem->c->is_empty == true)
 	{
 		ft_putstr_fd("Error.\nMissing at least one exit !\n", 2);
-		free_mem(mem);
+		free_mem_error(mem);
 	}
 }
 
@@ -57,6 +57,6 @@ void	check_res(t_mem *mem, int *res_x, int *res_y)
 	if (*res_y < M * mem->map->lines || *res_x < M * mem->map->col_max)
 	{
 		ft_putstr_fd("Error.\nMap is too big for resolution.\n", 2);
-		free_mem(mem);
+		free_mem_error(mem);
 	}
 }

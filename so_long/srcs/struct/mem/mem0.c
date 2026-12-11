@@ -12,31 +12,39 @@
 
 #include "../../../so_long.h"
 
+static int	allocate_mem_parts(t_mem *mem)
+{
+	mem->p = (t_player *)calloc(1, sizeof(t_player));
+	mem->c = (t_collectible_list *)calloc(1, sizeof(t_collectible_list));
+	mem->e = (t_exit_list *)calloc(1, sizeof(t_exit_list));
+	mem->map = (t_map *)calloc(1, sizeof(t_map));
+	mem->data = (t_data *)calloc(1, sizeof(t_data));
+	mem->vars = (t_vars *)calloc(1, sizeof(t_vars));
+	return (mem->p && mem->c && mem->e && mem->map && mem->data
+		&& mem->vars);
+}
+
 t_mem	*initialize_mem(void)
 {
 	t_mem	*mem;
 
-	mem = (t_mem *)malloc(sizeof(t_mem));
-	mem->p = (t_player *)malloc(sizeof(t_player));
+	mem = (t_mem *)calloc(1, sizeof(t_mem));
+	if (!mem)
+	{
+		ft_putstr_fd("Error.\nError during memory allocation.\n", 2);
+		exit(EXIT_FAILURE);
+	}
+	if (!allocate_mem_parts(mem))
+	{
+		ft_putstr_fd("Error.\nError during memory allocation.\n", 2);
+		free_mem_error(mem);
+	}
 	init_player(mem);
-	mem->c = (t_collectible_list *)malloc(sizeof(t_collectible_list));
 	init_collectibles_list(mem->c);
-	mem->e = (t_exit_list *)malloc(sizeof(t_exit_list));
 	init_exits_list(mem->e);
-	mem->map = (t_map *)malloc(sizeof(t_map));
 	init_map(mem);
-	mem->map2d = NULL;
-	mem->data = (t_data *)malloc(sizeof(t_data));
 	init_data(mem);
-	mem->vars = (t_vars *)malloc(sizeof(t_vars));
 	init_vars(mem);
-	mem->floor = NULL;
-	mem->bottom = NULL;
-	mem->moves = 0;
-	mem->frame = 0;
-	if (!mem || !mem->p || !mem->c || !mem->e || !mem->map
-		|| ! mem->data || !mem->vars)
-		free_mem(mem);
 	return (mem);
 }
 
@@ -46,7 +54,7 @@ void	init_floor_images(t_mem *m)
 	if (!(m->floor))
 	{
 		ft_putstr_fd("Error.\nError during memory allocation.\n", 2);
-		free_mem(m);
+		free_mem_error(m);
 	}
 	m->floor->img = mlx_xpm_file_to_image(m->vars->mlx,
 			"./srcs/textures/dalle0-64.xpm",
@@ -62,7 +70,7 @@ void	init_bottom_images(t_mem *mem)
 	if (!(mem->bottom))
 	{
 		ft_putstr_fd("Error.\nError during memory allocation.\n", 2);
-		free_mem(mem);
+		free_mem_error(mem);
 	}
 	mem->bottom->img = mlx_xpm_file_to_image(mem->vars->mlx,
 			"./srcs/textures/bottom-64.xpm",

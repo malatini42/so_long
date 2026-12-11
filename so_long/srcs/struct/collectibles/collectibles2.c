@@ -17,7 +17,7 @@ void	no_collectible(t_mem *mem, int found)
 	if (found == 0)
 	{
 		ft_putstr_fd("Error.\nThere is no collectible !\n", 2);
-		free_mem(mem);
+		free_mem_error(mem);
 	}
 }
 

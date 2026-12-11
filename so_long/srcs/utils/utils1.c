@@ -24,7 +24,7 @@ char	*ft_strdup_2d(char *s1, t_mem *mem)
 		i++;
 	cpy = (char *)malloc(sizeof(char) * (i + 1));
 	if (!(cpy))
-		free_mem(mem);
+		free_mem_error(mem);
 	i = 0;
 	while (s1[i])
 	{
@@ -50,7 +50,7 @@ char	*ft_newline_minimap(char *s, t_mem *mem)
 		i++;
 	new_line = (char *)malloc(sizeof(char) * (i + 1));
 	if (!(new_line))
-		free_mem(mem);
+		free_mem_error(mem);
 	i = 0;
 	while (s[i] && s[i] != '\n')
 	{

@@ -17,7 +17,7 @@ void	handle_error_gnl2(char *line, t_mem *mem, int *i)
 	if (line[0] != '1' && *i > mem->map->lines)
 	{
 		ft_putstr_fd("Error.\nInvalid map.\n", 2);
-		free_mem(mem);
+		free_mem_error(mem);
 	}
 	check_line(line, mem, i);
 }
@@ -27,11 +27,17 @@ void	main_errors(t_mem *mem)
 	if (!mem->c->first || !mem->e->first)
 	{
 		ft_putstr_fd("Error.\nMissing collectible or exit.\n", 2);
-		free_mem(mem);
+		free_mem_error(mem);
 	}
 	if (mem->p->is_found == false)
 	{
 		ft_putstr_fd("Error.\nMissing player.\n", 2);
-		free_mem(mem);
+		free_mem_error(mem);
 	}
+}
+
+void	free_mem_error(t_mem *mem)
+{
+	free_mem(mem);
+	exit(EXIT_FAILURE);
 }
