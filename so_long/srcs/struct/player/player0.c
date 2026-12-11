@@ -28,7 +28,7 @@ int	is_player_char(t_mem *mem, char **map2d, int i, int j)
 		if (mem->p->is_found == true)
 		{
 			ft_putstr_fd("Error.\nToo many players found.\n", 2);
-			free_mem(mem);
+			free_mem_error(mem);
 		}
 		mem->p->is_found = true;
 		mem->p->x = i;
@@ -59,7 +59,7 @@ void	init_player_images(t_mem *m)
 	if (!(m->p->img.img))
 	{
 		ft_putstr_fd("Error.\n Error during image loading.\n", 2);
-		free_mem(m);
+		free_mem_error(m);
 	}
 }
 

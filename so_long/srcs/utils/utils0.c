@@ -34,7 +34,7 @@ char	*ft_strdup(char *s1, t_mem *mem)
 		i++;
 	cpy = (char *)malloc(sizeof(char) * (i + 1));
 	if (!(cpy))
-		free_mem(mem);
+		free_mem_error(mem);
 	i = 0;
 	while (s1[i])
 	{
@@ -80,7 +80,7 @@ char	*ft_prep_s(char *s, t_mem *mem)
 	}
 	clean_s = (char *)malloc(sizeof(char) * (ft_strlen(s) - i + 1));
 	if (!(clean_s))
-		free_mem(mem);
+		free_mem_error(mem);
 	i++;
 	while (s[i])
 		clean_s[j++] = s[i++];
@@ -98,7 +98,7 @@ char	*gnl_strjoin(char *s1, char *s2, t_mem *mem)
 
 	single = (char *)malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
 	if ((!s1 && !s2) || !(single))
-		free_mem(mem);
+		free_mem_error(mem);
 	i = 0;
 	j = 0;
 	l = ft_strlen(s1);

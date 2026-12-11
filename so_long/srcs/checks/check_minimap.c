@@ -77,7 +77,7 @@ int	mini_map_all_chars(int fd, char *buffer, t_mem *mem)
 		{
 			free(buffer);
 			ft_putstr_fd("Error.\nIncorrect map !\n", 2);
-			free_mem(mem);
+			free_mem_error(mem);
 		}
 		else if (ret == 0)
 			return (SUCCESS);

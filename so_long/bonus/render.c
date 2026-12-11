@@ -12,15 +12,17 @@
 
 #include "../so_long.h"
 
-int	render_next_frame_bonus(t_mem *m)
+void	render_next_frame_bonus(void *param)
 {
+	t_mem	*m;
+
+	m = (t_mem *)param;
 	mlx_put_image_to_window(m->vars->mlx, m->vars->win, m->data->img, 0, 0);
 	draw_map(m);
 	draw_elements_bonus(m);
 	draw_player(m);
 	display_moves_bonus(m);
 	m->frame++;
-	return (SUCCESS);
 }
 
 void	so_long_loop_bonus(t_mem *mem)

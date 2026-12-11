@@ -29,7 +29,7 @@ void	init_exits_images(t_mem *mem)
 	if (!(mem->e->img.img))
 	{
 		ft_putstr_fd("Error.\nError during image loading.\n", 2);
-		free_mem(mem);
+		free_mem_error(mem);
 	}
 }
 

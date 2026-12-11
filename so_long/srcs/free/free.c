@@ -38,7 +38,7 @@ void	free_data(t_mem *mem)
 void	free_mem(t_mem *mem)
 {
 	if (!mem)
-		exit (EXIT_FAILURE);
+		return ;
 	if (mem->vars)
 		free(mem->vars);
 	if (mem->data)
@@ -59,9 +59,7 @@ void	free_mem(t_mem *mem)
 		free(mem->floor);
 	if (mem->bottom)
 		free(mem->bottom);
-	if (mem)
-		free(mem);
-	exit (EXIT_SUCCESS);
+	free(mem);
 }
 
 void	free_resolutions(int *res_x, int *res_y)
@@ -91,5 +89,5 @@ int	close_clean(t_mem *mem)
 	if (mem->vars->mlx)
 		free(mem->vars->mlx);
 	free_mem(mem);
-	exit (EXIT_FAILURE);
+	exit (EXIT_SUCCESS);
 }

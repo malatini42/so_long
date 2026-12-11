@@ -49,7 +49,7 @@ void	push_end_c_list(t_mem *mem, int x, int y)
 
 	elem = (t_collectible_elem *)malloc(sizeof(t_collectible_elem));
 	if (!elem)
-		free_mem(mem);
+		free_mem_error(mem);
 	elem->pos_x = x;
 	elem->pos_y = y;
 	elem->is_touched = false;

@@ -36,7 +36,7 @@ t_mem	*initialize_mem(void)
 	mem->frame = 0;
 	if (!mem || !mem->p || !mem->c || !mem->e || !mem->map
 		|| ! mem->data || !mem->vars)
-		free_mem(mem);
+		free_mem_error(mem);
 	return (mem);
 }
 
@@ -46,7 +46,7 @@ void	init_floor_images(t_mem *m)
 	if (!(m->floor))
 	{
 		ft_putstr_fd("Error.\nError during memory allocation.\n", 2);
-		free_mem(m);
+		free_mem_error(m);
 	}
 	m->floor->img = mlx_xpm_file_to_image(m->vars->mlx,
 			"./srcs/textures/dalle0-64.xpm",
@@ -62,7 +62,7 @@ void	init_bottom_images(t_mem *mem)
 	if (!(mem->bottom))
 	{
 		ft_putstr_fd("Error.\nError during memory allocation.\n", 2);
-		free_mem(mem);
+		free_mem_error(mem);
 	}
 	mem->bottom->img = mlx_xpm_file_to_image(mem->vars->mlx,
 			"./srcs/textures/bottom-64.xpm",

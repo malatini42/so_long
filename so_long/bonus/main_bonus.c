@@ -24,14 +24,14 @@ int	main(int ar, char **av)
 		first_read(m, av, &line);
 		m->map2d = (char **)malloc(sizeof(char *) * (m->map->lines + 1));
 		if (!m->map2d)
-			free_mem(m);
+			free_mem_error(m);
 		second_read(&line, av, m);
 		m->map->correct_lines = count_correct_lines(m);
 		check_elements(m);
 		check_map_walls(m->map2d, m);
 		g_init_bonus(m);
 		if (m)
-			free_mem(m);
+			free_mem_error(m);
 	}
 	else
 		ft_putstr_fd("Error.\nWrong number of arguments.\n", 2);

@@ -81,7 +81,7 @@ void	max_x(char *line, int nb, t_mem *mem)
 		if (nb < mem->map->lines && *line != '\0')
 		{
 			ft_putstr_fd("Error.\nMap not rectangular.\n", 2);
-			free_mem(mem);
+			free_mem_error(mem);
 		}
 	}
 }

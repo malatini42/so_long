@@ -17,25 +17,25 @@ int	check_zero_neighbors(char **map2d, t_mem *m, int i, int j)
 	if ((map2d[i][j + 1] == '\0' || j == 0 || i == 0))
 	{
 		ft_putstr_fd("Error.\nMissing wall(s).\n", 2);
-		free_mem(m);
+		free_mem_error(m);
 	}
 	if (map2d[i + 1] && i + 1 < m->map->correct_lines && j < m->map->col_max)
 	{
 		if (map2d[i + 1][j] == '\0')
 		{
 			ft_putstr_fd("Error.\nMissing wall(s).\n", 2);
-			free_mem(m);
+			free_mem_error(m);
 		}
 	}
 	if (map2d[i] && map2d[i - 1][j] != '1' && i - 1 == 0)
 	{
 		ft_putstr_fd("Error.\nIssues with spaces.\n", 2);
-		free_mem(m);
+		free_mem_error(m);
 	}
 	if ((map2d[i][j - 1] == ' ') && j - 1 > 0)
 	{
 		ft_putstr_fd("Error.\nIssues with zeros.\n", 2);
-		free_mem(m);
+		free_mem_error(m);
 	}
 	return (SUCCESS);
 }
@@ -47,18 +47,18 @@ int	check_space_neighbors(char **map2d, t_mem *m, int i, int j)
 		if (map2d[i + 1][j] == '0')
 		{
 			ft_putstr_fd("Error.\nIssues with walls.\n", 2);
-			free_mem(m);
+			free_mem_error(m);
 		}
 	}
 	if (map2d[i + 1] && i + 1 == m->map->lines - 1 && map2d[i + 1][j] != '1')
 	{
 		ft_putstr_fd("Error.\nIssues with walls / lines.\n", 2);
-		free_mem(m);
+		free_mem_error(m);
 	}
 	if (map2d[i] && i > 1 && map2d[i - 1][j] == '0')
 	{
 		ft_putstr_fd("Error.\nIssues with spaces.\n", 2);
-		free_mem(m);
+		free_mem_error(m);
 	}
 	return (SUCCESS);
 }
@@ -79,7 +79,7 @@ int	check_map_walls(char **map2d, t_mem *m)
 				|| (map2d[i][j] == '0' && i == m->map->correct_lines - 1))
 			{
 				ft_putstr_fd("Error.\nInvalid map.\n", 2);
-				free_mem(m);
+				free_mem_error(m);
 			}
 			else if (map2d[i][j] == '0')
 				check_zero_neighbors(map2d, m, i, j);
