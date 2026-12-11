@@ -13,8 +13,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build with the bundled macOS MiniLibX
         run: make -C so_long MLX_DIR=../mlx_mac
-      - name: Run map validation tests
+      - name: Run standard map validation tests
         run: make -C so_long MLX_DIR=../mlx_mac test
+      - name: Run bonus map validation tests
+        run: make -C so_long MLX_DIR=../mlx_mac test-bonus
 
   linux:
     runs-on: ubuntu-latest
@@ -33,6 +35,7 @@ jobs:
         run: |
           make -C so_long MLX_DIR=../minilibx-linux MLX_BUILD=no
           make -C so_long MLX_DIR=../minilibx-linux MLX_BUILD=no test
+          make -C so_long MLX_DIR=../minilibx-linux MLX_BUILD=no test-bonus
 
   norminette:
     runs-on: ubuntu-latest

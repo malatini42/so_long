@@ -36,3 +36,4 @@ jobs:
             make -C minilibx-linux
             make -C so_long MLX_DIR=../minilibx-linux MLX_BUILD=no
             make -C so_long MLX_DIR=../minilibx-linux MLX_BUILD=no test
+            make -C so_long MLX_DIR=../minilibx-linux MLX_BUILD=no test-bonus

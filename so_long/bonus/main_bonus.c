@@ -28,10 +28,12 @@ int	main(int ar, char **av)
 	m->map2d = (char **)malloc(sizeof(char *) * (m->map->lines + 1));
 	if (!m->map2d)
 		free_mem_error(m);
+	ft_bzero(m->map2d, sizeof(char *) * (m->map->lines + 1));
 	second_read(&line, av, m);
 	m->map->correct_lines = count_correct_lines(m);
 	check_elements(m);
 	check_map_walls(m->map2d, m);
+	main_errors(m);
 	g_init_bonus(m);
 	free_mem(m);
 	return (EXIT_SUCCESS);

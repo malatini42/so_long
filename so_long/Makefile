@@ -52,7 +52,7 @@ endif
 MLX_LIBS ?= -L$(MLX_DIR) -lmlx $(MLX_PLATFORM_LIBS)
 INCLUDES := -I. -I$(MLX_DIR)
 
-.PHONY: all bonus clean fclean re mlx test
+.PHONY: all bonus clean fclean re mlx test test-bonus
 
 all: $(NAME)
 
@@ -74,6 +74,9 @@ mlx:
 endif
 
 test: $(NAME)
+	python3 ../tests/test_maps.py
+
+test-bonus: bonus
 	python3 ../tests/test_maps.py
 
 clean:
