@@ -252,6 +252,7 @@ t_data				load_image(void *mlx, char *path);
 void				render_next_frame_bonus(void *param);
 void				so_long_loop_bonus(t_mem *mem);
 void				draw_elements_bonus(t_mem *mem);
+void				sub_draw_elements(t_mem *mem, t_v v);
 void				g_init_bonus(t_mem *mem);
 void				first_read(t_mem *mem, char **argv, char **line);
 void				second_read(char **line, char **argv, t_mem *mem);

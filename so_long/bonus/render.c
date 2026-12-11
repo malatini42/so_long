@@ -25,6 +25,8 @@ void	render_next_frame_bonus(void *param)
 	m->frame++;
 }
 
+#ifdef __APPLE__
+
 void	so_long_loop_bonus(t_mem *mem)
 {
 	mlx_loop_hook(mem->vars->mlx, render_next_frame_bonus, mem);
@@ -32,20 +34,19 @@ void	so_long_loop_bonus(t_mem *mem)
 	mlx_hook(mem->vars->win, 33, 1L << 5, close_clean, mem);
 	mlx_loop(mem->vars->mlx);
 }
+#else
 
-void	sub_draw_elements(t_mem *m, t_v v)
+void	so_long_loop_bonus(t_mem *mem)
 {
-	t_collectible_elem	*elem;
-
-	if (m->map2d[v.i][v.j] == 'C')
-	{
-		elem = get_collectible(m, v.i, v.j);
-		if (elem && elem->is_touched == false)
-			draw_on_img(m->data, &(m->c->img), v.j * M, v.i * M - v.an);
-	}
-	else if (m->map2d[v.i][v.j] == 'E')
-		draw_on_img(m->data, &(m->e->img), v.j * M, v.i * M);
+	mlx_loop_hook(mem->vars->mlx,
+		(int (*)())render_next_frame_bonus_linux, mem);
+	mlx_hook(mem->vars->win, 2, 1L << 0,
+		(int (*)())key_hook_bonus_linux, mem);
+	mlx_hook(mem->vars->win, 33, 1L << 5,
+		(int (*)())close_clean_bonus_linux, mem);
+	mlx_loop(mem->vars->mlx);
 }
+#endif
 
 void	draw_elements_bonus(t_mem *m)
 {

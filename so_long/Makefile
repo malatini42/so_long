@@ -24,7 +24,8 @@ SOURCES := ./srcs/checks/check_map_walls.c \
 	./srcs/error_handling/error0.c \
 	./srcs/error_handling/error1.c \
 	./srcs/free/free.c
-BONUS_SOURCES := ./bonus/main_bonus.c ./bonus/itoa.c ./bonus/render.c
+BONUS_SOURCES := ./bonus/main_bonus.c ./bonus/itoa.c ./bonus/render.c \
+	./bonus/draw.c
 MAIN_SOURCE := ./main.c
 OBJECTS := $(SOURCES:.c=.o)
 BONUS_OBJECTS := $(BONUS_SOURCES:.c=.o)
