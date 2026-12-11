@@ -21,19 +21,3 @@ int	close_clean_linux(t_mem *mem)
 {
 	return (close_clean(mem));
 }
-
-int	render_next_frame_bonus_linux(t_mem *mem)
-{
-	render_next_frame_bonus(mem);
-	return (SUCCESS);
-}
-
-int	key_hook_bonus_linux(int key, t_mem *mem)
-{
-	return (key_hook_bonus(key, mem));
-}
-
-int	close_clean_bonus_linux(t_mem *mem)
-{
-	return (close_clean(mem));
-}

@@ -25,3 +25,19 @@ void	sub_draw_elements(t_mem *m, t_v v)
 	else if (m->map2d[v.i][v.j] == 'E')
 		draw_on_img(m->data, &(m->e->img), v.j * M, v.i * M);
 }
+
+int	render_next_frame_bonus_linux(t_mem *mem)
+{
+	render_next_frame_bonus(mem);
+	return (SUCCESS);
+}
+
+int	key_hook_bonus_linux(int key, t_mem *mem)
+{
+	return (key_hook_bonus(key, mem));
+}
+
+int	close_clean_bonus_linux(t_mem *mem)
+{
+	return (close_clean(mem));
+}
